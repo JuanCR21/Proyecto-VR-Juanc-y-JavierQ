@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Escena 2</title>
+<meta charset="utf-8">
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+<body>
+<a-scene>
+
+<a-assets>
+<img id="madera" src="./assets/textures/madera.jpg">
+</a-assets>
+<a-assets>
+<img id="cuarzo" src="./assets/textures/cuarzo.jpg">
+</a-assets>
+
+<a-plane rotation="-90 0 0" width="20" height="20"
+material="src: #madera; repeat: 10 10"></a-plane>
+<a-box position="0 2 -10" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-box position="-10 2 0" rotation="0 90 0" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-box position="10 2 0" rotation="0 -90 0" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-box position="0 2 10" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-plane position="0 4 0" rotation="90 0 0" width="20" height="20"
+material="src: #cuarzo"></a-plane>
+
+<a-assets>
+<a-asset-item id="dependienta"
+src="./assets/models/Recepcionista/scene.gltf">
+</a-asset-item>
+<a-asset-item id="mostrador"
+src="./assets/models/mostrador_basico_-_counter/scene.gltf">
+</a-asset-item>
+<a-asset-item id="bugatti"
+src="./assets/models/2026_bugatti_tourbillon/scene.gltf">
+</a-asset-item>
+<a-asset-item id="lambo"
+src="./assets/models/lamborghini_aventador_sv_police_dubai/scene.gltf">
+</a-asset-item>
+</a-assets>
+
+
+<a-entity 
+position="0 0 -5" scale="0.05 0.05 0.05" rotation="270 0 0" gltf-model="#dependienta">
+</a-entity>
+
+<a-entity 
+position="-1 0 -3.75" scale="1.5 1.2 1.5" rotation="0 0 0" gltf-model="#mostrador">
+</a-entity>
+
+<a-plane position="-1.5 2.5 -5.5" width="2.5" height="1" color="#FFF"></a-plane>
+<a-text value="¡Bienvenido!" position="-1.5 2.5 -5.4" align="center" color="#000"></a-text>
+
+<a-plane position="1.5 2.5 -5.5" width="3" height="1.2" color="#FFF"></a-plane>
+<a-text value="Elige tu coche" position="1.5 2.5 -5.4" align="center" color="#000"></a-text>
+
+<a-entity 
+position="5 0 -3" scale="120 120 120" rotation="0 0 0" gltf-model="#bugatti" animation="property: rotation; to: 0 360 0; loop: true; dur: 10000"
+onclick="localStorage.setItem('coche','1'); window.location.href='escena3.html'">
+</a-entity>
+<a-entity
+position="-5 0 -3" scale="0.01 0.01 0.01" rotation="0 0 0" gltf-model="#lambo" animation="property: rotation; to: 0 -360 0; loop: true; dur: 8000"
+onclick="localStorage.setItem('coche','2'); window.location.href='escena3.html'">
+</a-entity>
+
+<a-entity camera look-controls wasd-controls position="0 1.6 5">
+<a-cursor></a-cursor>
+</a-entity>
+</a-scene>
+</body>
+</html>

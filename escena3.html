@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Escena 3</title>
+<meta charset="utf-8">
+<script src="https://aframe.io/releases/1.7.0/aframe.min.js"></script>
+</head>
+<body>
+<a-scene>
+
+<script>
+AFRAME.registerComponent('mostrar-coche', {
+init: function () {
+const elegido = localStorage.getItem('coche');
+const bugatti = document.querySelector('#bug');
+const lambo = document.querySelector('#lam');
+
+if (elegido === '1') {
+bugatti.setAttribute('visible', true);
+lambo.setAttribute('visible', false);
+}
+if (elegido === '2') {
+bugatti.setAttribute('visible', false);
+lambo.setAttribute('visible', true);
+}
+}
+});
+</script>
+
+<script>
+AFRAME.registerComponent('comprar', {
+init: function () {
+this.el.addEventListener('click', () => {
+
+document.querySelector('#mensajeCompra')
+.setAttribute('visible', true);
+
+
+document.querySelector('#sonidoCompra')
+.components.sound.playSound();
+
+
+this.el.setAttribute('visible', false);
+
+
+localStorage.setItem('compra', 'ok');
+});
+}
+});
+</script>
+
+<a-entity mostrar-coche></a-entity>
+
+<a-entity id="mensajeCompra" visible="false"
+animation="property: scale; from: 0 0 0; to: 1 1 1; dur: 500">
+<a-plane position="0 2 -2" width="4" height="1.5" color="#4CAF50"></a-plane>
+<a-text
+value="COMPRA REALIZADA\nGracias por su visita"
+position="0 2 -1.9"
+align="center"
+color="#FFFFFF"
+width="6">
+</a-text>
+</a-entity>
+
+<a-sound
+id="sonidoCompra"
+src="./cashier-quotka-chingquot-sound-effect-129698.mp3"
+autoplay="false">
+</a-sound>
+
+
+<a-assets>
+<img id="madera" src="./assets/textures/madera.jpg">
+</a-assets>
+<a-assets>
+<img id="cuarzo" src="./assets/textures/cuarzo.jpg">
+</a-assets>
+
+<a-plane rotation="-90 0 0" width="20" height="20"
+material="src: #madera; repeat: 10 10"></a-plane>
+<a-box position="0 2 -10" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-box position="-10 2 0" rotation="0 90 0" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-box position="10 2 0" rotation="0 -90 0" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-box position="0 2 10" width="20" height="4" depth="0.1" material="src: #cuarzo"></a-box>
+<a-plane position="0 4 0" rotation="90 0 0" width="20" height="20"
+material="src: #cuarzo"></a-plane>
+
+<a-assets>
+<a-asset-item id="dependienta" src="./assets/models/Recepcionista/scene.gltf"></a-asset-item>
+<a-asset-item id="mostrador" src="./assets/models/mostrador_basico_-_counter/scene.gltf"></a-asset-item>
+<a-asset-item id="bugatti" src="./assets/models/2026_bugatti_tourbillon/scene.gltf"></a-asset-item>
+<a-asset-item id="lambo" src="./assets/models/lamborghini_aventador_sv_police_dubai/scene.gltf"></a-asset-item>
+<a-asset-item id="dinero" src="./assets/models/low_poly_stack_of_money/scene.gltf"></a-asset-item>
+</a-assets>
+
+<a-entity position="0 0 -5" scale="0.05 0.05 0.05"
+rotation="270 0 0" gltf-model="#dependienta"></a-entity>
+
+<a-entity position="-1 0 -3.75" scale="1.5 1.2 1.5"
+gltf-model="#mostrador"></a-entity>
+
+<a-plane position="1.5 2.5 -5.5" width="4" height="1.2" color="#FFF"></a-plane>
+<a-text value="El coche cuesta 200.000$"
+position="1.75 2.5 -5.4" align="center" color="#000"></a-text>
+
+<a-entity id="bug"
+position="5 0 -3" scale="120 120 120"
+gltf-model="#bugatti"></a-entity>
+
+<a-entity id="lam"
+position="-5 0 -3" scale="0.01 0.01 0.01"
+gltf-model="#lambo"></a-entity>
+
+<a-box id="mesa" position="0 0.5 0"
+width="2" height="1" depth="1" color="#888"></a-box>
+
+<a-entity
+class="clickable"
+comprar
+position="0 1.01 0"
+scale="0.1 0.1 0.1"
+rotation="0 90 0"
+gltf-model="#dinero">
+</a-entity>
+
+<a-entity camera look-controls wasd-controls position="0 1.6 4">
+<a-cursor
+fuse="true"
+fuse-timeout="700"
+raycaster="objects: .clickable">
+</a-cursor>
+</a-entity>
+
+</a-scene>
+</body>
+</html>
